@@ -1,0 +1,36 @@
+FEED AUDIT — https://www.theverge.com/rss/index.xml
+Mode: live (discover) | Reference date: 2026-12-01 | Auditor v1.0.0
+
+SCORE: 99/100
+Findings: 0 critical, 0 warning, 1 info
+
+FEED
+  Fetched: HTTP 200 in 421 ms, 36493 bytes, Content-Type application/xml; charset=UTF-8
+  Format: Atom 1.0 | XML well-formed: yes
+  Title: The Verge
+  Link: https://www.theverge.com | Self link: https://www.theverge.com/rss/index.xml
+  Encoding: declared utf-8, HTTP charset utf-8 — bytes match
+
+ITEMS
+  Items: 10 | Unique GUIDs: 10 | Duplicate GUID extras: 0 | Duplicate link extras: 0
+  Missing GUID: 0 | With full content: 10/10
+  Dates — future: 0, invalid: 0, nonstandard: 0, missing: 0
+  Newest item: 2026-12-01 (0 days old — fresh) | Oldest: 2026-12-01
+  Enclosures: 0 (HEAD checks off — pass --check-enclosures)
+
+DISCOVERABILITY
+  Homepage: https://www.theverge.com/ (HTTP 200)
+  Feeds advertised: 1
+    - https://www.theverge.com/rss/index.xml (application/rss+xml, "The Verge")
+  Audited feed advertised: yes
+
+FINDINGS
+  [INFO] Items not in newest-first order — count 1
+      https://www.theverge.com/report/1048298/mlb-union-negotiations-salary-cap-influencers-ads — Item dated 2026-12-01T15:48:46-05:00 appears after an older item — feed is not newest-first
+      Fix: Emit items newest-first. Most readers re-sort, but some display feed order as-is.
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -1  Items not in newest-first order (1 × 1, cap 3)
+  Total deducted: 1 → Score 99/100
+
+VERDICT: No critical findings (exit 0). Address warnings to keep the feed robust across strict parsers.

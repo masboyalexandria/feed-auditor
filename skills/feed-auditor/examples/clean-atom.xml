@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Example Clean Atom Blog</title>
+<id>https://example.test/atom.xml</id>
+<updated>2026-12-01T10:00:00Z</updated>
+<link rel="alternate" href="https://example.test/"/>
+<link rel="self" href="https://example.test/atom.xml"/>
+<subtitle>A minimal, spec-clean Atom 1.0 feed.</subtitle>
+<entry>
+<title>Second post</title>
+<id>https://example.test/posts/second</id>
+<updated>2026-12-01T10:00:00Z</updated>
+<published>2026-12-01T09:00:00Z</published>
+<link rel="alternate" href="https://example.test/posts/second"/>
+<summary>The newest entry.</summary>
+<content type="html">&lt;p&gt;Full content, properly escaped &amp;amp; all.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>First post</title>
+<id>https://example.test/posts/first</id>
+<updated>2026-11-30T10:00:00Z</updated>
+<published>2026-11-30T09:00:00Z</published>
+<link rel="alternate" href="https://example.test/posts/first"/>
+<summary>The older entry.</summary>
+<content type="html">&lt;p&gt;Older full content.&lt;/p&gt;</content>
+</entry>
+</feed>

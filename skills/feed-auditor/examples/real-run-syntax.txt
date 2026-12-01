@@ -1,0 +1,54 @@
+FEED AUDIT — https://feed.syntax.fm/
+Mode: live (discover) | Reference date: 2026-12-01 | Auditor v1.0.0
+
+SCORE: 85/100
+Findings: 1 critical, 152 warning, 0 info
+
+FEED
+  Fetched: HTTP 200 in 3149 ms, 10045579 bytes, Content-Type application/xml; charset=utf-8
+  Final URL: https://feeds.megaphone.fm/FSI1483080183
+  Format: RSS 2.0 | XML well-formed: yes
+  Title: Syntax - Tasty Web Development Treats
+  Link: https://syntax.fm | Self link: https://feeds.megaphone.fm/FSI1483080183
+  Encoding: declared utf-8, HTTP charset utf-8 — bytes match
+
+ITEMS
+  Items: 1059 | Unique GUIDs: 1059 | Duplicate GUID extras: 0 | Duplicate link extras: 152
+  Missing GUID: 0 | With full content: 1059/1059
+  Dates — future: 0, invalid: 0, nonstandard: 0, missing: 0
+  Newest item: 2026-11-30 (1 days old — fresh) | Oldest: 2017-06-27
+  Enclosures: 1059 (podcast feed) | HEAD-checked: 50, unreachable: 0
+
+DISCOVERABILITY
+  Homepage: https://syntax.fm/ (HTTP 200)
+  Feeds advertised: 1
+    - https://feed.syntax.fm/ (application/rss+xml, "Syntax RSS Feed")
+  Audited feed advertised: yes
+
+FINDINGS
+  [CRITICAL] Required item element missing — count 1
+      item 2 — RSS item has no <link>
+      Fix: Add the missing element(s) to the item. RSS items need title and link; Atom entries need id/title/updated (plus an alternate link readers can open); JSON Feed items need id and content_html or content_text.
+  [WARNING] Duplicate item links (extra occurrences) — count 152
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 1 of 144)
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 2 of 144)
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 3 of 144)
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 4 of 144)
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 5 of 144)
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 6 of 144)
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 7 of 144)
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 8 of 144)
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 9 of 144)
+      https://syntax.fm — Item link "https://syntax.fm" appears 145 times (extra occurrence 10 of 144)
+      … and 142 more (full list in JSON evidence)
+      Fix: Two items share one link. If these are distinct posts, give each its own URL; if one is an update, merge them.
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -3  Required item element missing (1 × 3, cap 15)
+  -12  Duplicate item links (extra occurrences) (152 × 3, cap 12)
+  Total deducted: 15 → Score 85/100
+
+NOTES
+  - Enclosure HEAD checks capped at 50; remaining enclosures not checked
+
+VERDICT: Critical findings present (exit 1). Fix the critical items first — they silently hide or drop posts in readers.

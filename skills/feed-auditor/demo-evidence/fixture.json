@@ -1,0 +1,600 @@
+{
+  "tool": "feed-auditor",
+  "version": "1.0.0",
+  "generated_at": "2026-12-01T22:53:28.688Z",
+  "target": {
+    "input": "examples/broken-feed.xml",
+    "mode": "local",
+    "feed_source": "examples/broken-feed.xml"
+  },
+  "reference_date": "2026-12-02",
+  "stale_days": 90,
+  "check_enclosures": false,
+  "fetch": {
+    "status": null,
+    "final_url": "/home/hatch/workspace/agensi-wave8/feed-auditor/examples/broken-feed.xml",
+    "content_type": null,
+    "bytes": 3271,
+    "fetch_error": null,
+    "fetch_ms": null
+  },
+  "discovery": {
+    "checked": false,
+    "homepage_url": null,
+    "homepage_status": null,
+    "homepage_fetch_ms": null,
+    "discovered": [],
+    "matched": null,
+    "mode_used": null
+  },
+  "encoding": {
+    "declared": "iso-8859-1",
+    "bom": null,
+    "http_charset": null,
+    "effective": "iso-8859-1",
+    "replacement_chars": 0,
+    "problems": [
+      "Declared iso-8859-1 but the bytes are valid UTF-8 with multibyte sequences (mislabeled UTF-8)"
+    ]
+  },
+  "format": {
+    "detected": "rss",
+    "version": "2.0",
+    "version_label": "RSS 2.0"
+  },
+  "xml": {
+    "well_formed": false,
+    "root_element": "rss",
+    "errors": [
+      {
+        "message": "Unescaped ampersand (& must be written as &amp;)",
+        "line": 56
+      }
+    ]
+  },
+  "channel": {
+    "title": "Example Test Blog",
+    "link": "https://example.test/",
+    "description": null,
+    "language": "en",
+    "last_build_date": null,
+    "self_link": null
+  },
+  "items": [
+    {
+      "index": 0,
+      "title": "Alpha post",
+      "link": "https://example.test/posts/alpha",
+      "guid": "https://example.test/posts/alpha",
+      "guid_is_permalink": true,
+      "date_raw": "Sun, 02 Jun 2024 10:00:00 GMT",
+      "date_source": "pubDate",
+      "date_parsed": "2024-06-02T10:00:00.000Z",
+      "date_status": "ok",
+      "description_present": true,
+      "content_encoded_present": true,
+      "enclosure_count": 0
+    },
+    {
+      "index": 1,
+      "title": "Alpha again",
+      "link": "https://example.test/posts/alpha-again",
+      "guid": "https://example.test/posts/alpha",
+      "guid_is_permalink": true,
+      "date_raw": "Sat, 01 Jun 2024 09:00:00 GMT",
+      "date_source": "pubDate",
+      "date_parsed": "2024-06-01T09:00:00.000Z",
+      "date_status": "ok",
+      "description_present": true,
+      "content_encoded_present": false,
+      "enclosure_count": 0
+    },
+    {
+      "index": 2,
+      "title": "CafÃ© notes",
+      "link": "https://example.test/posts/alpha",
+      "guid": "post-003",
+      "guid_is_permalink": true,
+      "date_raw": "Fri, 31 May 2024 08:00:00 GMT",
+      "date_source": "pubDate",
+      "date_parsed": "2024-05-31T08:00:00.000Z",
+      "date_status": "ok",
+      "description_present": true,
+      "content_encoded_present": false,
+      "enclosure_count": 0
+    },
+    {
+      "index": 3,
+      "title": "Nonstandard date post",
+      "link": "https://example.test/posts/nonstandard-date",
+      "guid": "https://example.test/posts/nonstandard-date",
+      "guid_is_permalink": true,
+      "date_raw": "05/30/2024",
+      "date_source": "pubDate",
+      "date_parsed": "2024-05-30T00:00:00.000Z",
+      "date_status": "nonstandard",
+      "description_present": true,
+      "content_encoded_present": false,
+      "enclosure_count": 0
+    },
+    {
+      "index": 4,
+      "title": "Invalid date post",
+      "link": "https://example.test/posts/invalid-date",
+      "guid": "https://example.test/posts/invalid-date",
+      "guid_is_permalink": true,
+      "date_raw": "Wed, 99 May 2024 25:61:00 GMT",
+      "date_source": "pubDate",
+      "date_parsed": null,
+      "date_status": "invalid",
+      "description_present": true,
+      "content_encoded_present": false,
+      "enclosure_count": 0
+    },
+    {
+      "index": 5,
+      "title": "Guideless post",
+      "link": "https://example.test/posts/guideless",
+      "guid": null,
+      "guid_is_permalink": null,
+      "date_raw": "Sat, 01 Jun 2024 12:00:00 GMT",
+      "date_source": "pubDate",
+      "date_parsed": "2024-06-01T12:00:00.000Z",
+      "date_status": "ok",
+      "description_present": true,
+      "content_encoded_present": false,
+      "enclosure_count": 0
+    },
+    {
+      "index": 6,
+      "title": "Linkless post",
+      "link": null,
+      "guid": "https://example.test/posts/linkless",
+      "guid_is_permalink": true,
+      "date_raw": "Tue, 28 May 2024 07:00:00 GMT",
+      "date_source": "pubDate",
+      "date_parsed": "2024-05-28T07:00:00.000Z",
+      "date_status": "ok",
+      "description_present": true,
+      "content_encoded_present": false,
+      "enclosure_count": 0
+    },
+    {
+      "index": 7,
+      "title": "Fish & Chips",
+      "link": "https://example.test/posts/fish-chips",
+      "guid": "https://example.test/posts/fish-chips",
+      "guid_is_permalink": true,
+      "date_raw": "Mon, 27 May 2024 06:00:00 GMT",
+      "date_source": "pubDate",
+      "date_parsed": "2024-05-27T06:00:00.000Z",
+      "date_status": "ok",
+      "description_present": true,
+      "content_encoded_present": true,
+      "enclosure_count": 0
+    },
+    {
+      "index": 8,
+      "title": "Raw HTML post",
+      "link": "https://example.test/posts/raw-html",
+      "guid": "https://example.test/posts/raw-html",
+      "guid_is_permalink": true,
+      "date_raw": "Sun, 26 May 2024 05:00:00 GMT",
+      "date_source": "pubDate",
+      "date_parsed": "2024-05-26T05:00:00.000Z",
+      "date_status": "ok",
+      "description_present": true,
+      "content_encoded_present": true,
+      "enclosure_count": 1
+    },
+    {
+      "index": 9,
+      "title": "Future post",
+      "link": "/posts/future",
+      "guid": "https://example.test/posts/future",
+      "guid_is_permalink": true,
+      "date_raw": "Thu, 01 Jan 2099 00:00:00 GMT",
+      "date_source": "pubDate",
+      "date_parsed": "2099-01-01T00:00:00.000Z",
+      "date_status": "ok",
+      "description_present": false,
+      "content_encoded_present": false,
+      "enclosure_count": 0
+    },
+    {
+      "index": 10,
+      "title": "Dateless post",
+      "link": "https://example.test/posts/dateless",
+      "guid": "https://example.test/posts/dateless",
+      "guid_is_permalink": true,
+      "date_raw": null,
+      "date_source": null,
+      "date_parsed": null,
+      "date_status": null,
+      "description_present": true,
+      "content_encoded_present": false,
+      "enclosure_count": 0
+    }
+  ],
+  "enclosures": [
+    {
+      "item_index": 8,
+      "item_link": "https://example.test/posts/raw-html",
+      "url": "https://example.test/media/ep9.mp3",
+      "type": null,
+      "length": null,
+      "checked": false,
+      "status": null,
+      "final_url": null,
+      "fetch_ms": null,
+      "error": null
+    }
+  ],
+  "findings": [
+    {
+      "class": "encoding_mismatch",
+      "severity": "critical",
+      "subject": "examples/broken-feed.xml",
+      "message": "Declared iso-8859-1 but the bytes are valid UTF-8 with multibyte sequences (mislabeled UTF-8)"
+    },
+    {
+      "class": "malformed_xml",
+      "severity": "critical",
+      "subject": "examples/broken-feed.xml",
+      "message": "XML is not well-formed: Unescaped ampersand (& must be written as &amp;) (line 56)"
+    },
+    {
+      "class": "missing_channel_element",
+      "severity": "critical",
+      "subject": "channel",
+      "message": "RSS channel has no <description>"
+    },
+    {
+      "class": "missing_item_element",
+      "severity": "critical",
+      "subject": "item 7",
+      "message": "RSS item has no <link>"
+    },
+    {
+      "class": "duplicate_guid",
+      "severity": "critical",
+      "subject": "https://example.test/posts/alpha",
+      "message": "GUID/id \"https://example.test/posts/alpha\" is used by 2 items (extra occurrence 1 of 1) — readers will hide all but one"
+    },
+    {
+      "class": "duplicate_link",
+      "severity": "warning",
+      "subject": "https://example.test/posts/alpha",
+      "message": "Item link \"https://example.test/posts/alpha\" appears 2 times (extra occurrence 1 of 1)"
+    },
+    {
+      "class": "guid_not_permalink",
+      "severity": "warning",
+      "subject": "post-003",
+      "message": "GUID \"post-003\" is not a URL but isPermaLink is not \"false\""
+    },
+    {
+      "class": "date_nonstandard",
+      "severity": "warning",
+      "subject": "https://example.test/posts/nonstandard-date",
+      "message": "pubDate \"05/30/2024\" — Parses leniently but matches neither RFC-822 nor ISO-8601 grammar"
+    },
+    {
+      "class": "date_invalid",
+      "severity": "warning",
+      "subject": "https://example.test/posts/invalid-date",
+      "message": "pubDate \"Wed, 99 May 2024 25:61:00 GMT\" is not a valid date"
+    },
+    {
+      "class": "missing_guid",
+      "severity": "warning",
+      "subject": "https://example.test/posts/guideless",
+      "message": "RSS item has no <guid>"
+    },
+    {
+      "class": "date_out_of_order",
+      "severity": "info",
+      "subject": "https://example.test/posts/guideless",
+      "message": "Item dated Sat, 01 Jun 2024 12:00:00 GMT appears after an older item — feed is not newest-first"
+    },
+    {
+      "class": "html_unescaped_amp",
+      "severity": "warning",
+      "subject": "https://example.test/posts/fish-chips",
+      "message": "content:encoded HTML contains a bare & near \"<p>Tom & Jerry cartoons, un\""
+    },
+    {
+      "class": "content_not_escaped",
+      "severity": "warning",
+      "subject": "https://example.test/posts/raw-html",
+      "message": "content:encoded contains raw HTML elements (not CDATA-wrapped or entity-escaped)"
+    },
+    {
+      "class": "item_link_invalid",
+      "severity": "warning",
+      "subject": "/posts/future",
+      "message": "Item link \"/posts/future\" is not an absolute URL"
+    },
+    {
+      "class": "empty_item_content",
+      "severity": "warning",
+      "subject": "/posts/future",
+      "message": "Item has neither a description/summary nor full content"
+    },
+    {
+      "class": "future_date",
+      "severity": "warning",
+      "subject": "/posts/future",
+      "message": "pubDate Thu, 01 Jan 2099 00:00:00 GMT is after the reference instant 2026-12-02 (+1h skew tolerance)"
+    },
+    {
+      "class": "date_out_of_order",
+      "severity": "info",
+      "subject": "/posts/future",
+      "message": "Item dated Thu, 01 Jan 2099 00:00:00 GMT appears after an older item — feed is not newest-first"
+    },
+    {
+      "class": "missing_date",
+      "severity": "warning",
+      "subject": "https://example.test/posts/dateless",
+      "message": "RSS item has no <pubDate> (and no dc:date)"
+    },
+    {
+      "class": "missing_self_link",
+      "severity": "warning",
+      "subject": "feed",
+      "message": "Feed has no self link (atom:link rel=\"self\")"
+    },
+    {
+      "class": "stale_feed",
+      "severity": "warning",
+      "subject": "feed",
+      "message": "Newest item is dated 2024-06-02 — 913 days before the reference date 2026-12-02 (stale threshold 90 days)"
+    },
+    {
+      "class": "enclosure_incomplete",
+      "severity": "warning",
+      "subject": "https://example.test/media/ep9.mp3",
+      "message": "Enclosure is missing type, length attribute(s)"
+    }
+  ],
+  "counts_by_class": {
+    "feed_fetch_error": 0,
+    "feed_not_discoverable": 0,
+    "malformed_xml": 1,
+    "malformed_json": 0,
+    "unknown_format": 0,
+    "empty_feed": 0,
+    "missing_channel_element": 1,
+    "missing_item_element": 1,
+    "duplicate_guid": 1,
+    "encoding_mismatch": 1,
+    "duplicate_link": 1,
+    "missing_guid": 1,
+    "guid_not_permalink": 1,
+    "date_invalid": 1,
+    "date_nonstandard": 1,
+    "future_date": 1,
+    "missing_date": 1,
+    "missing_self_link": 1,
+    "self_link_mismatch": 0,
+    "discover_link_mismatch": 0,
+    "stale_feed": 1,
+    "enclosure_incomplete": 1,
+    "enclosure_unreachable": 0,
+    "wrong_content_type": 0,
+    "charset_conflict": 0,
+    "html_unescaped_amp": 1,
+    "content_not_escaped": 1,
+    "invalid_channel_link": 0,
+    "item_link_invalid": 1,
+    "empty_item_content": 1,
+    "no_full_content": 0,
+    "date_out_of_order": 2
+  },
+  "score": {
+    "value": 16,
+    "max": 100,
+    "total_deducted": 84,
+    "deductions": [
+      {
+        "class": "malformed_xml",
+        "label": "Feed XML is not well-formed",
+        "count": 1,
+        "per_unit": 20,
+        "cap": 20,
+        "deducted": 20
+      },
+      {
+        "class": "missing_channel_element",
+        "label": "Required feed-level element missing",
+        "count": 1,
+        "per_unit": 6,
+        "cap": 18,
+        "deducted": 6
+      },
+      {
+        "class": "missing_item_element",
+        "label": "Required item element missing",
+        "count": 1,
+        "per_unit": 3,
+        "cap": 15,
+        "deducted": 3
+      },
+      {
+        "class": "duplicate_guid",
+        "label": "Duplicate GUID/id (extra occurrences)",
+        "count": 1,
+        "per_unit": 5,
+        "cap": 20,
+        "deducted": 5
+      },
+      {
+        "class": "encoding_mismatch",
+        "label": "Declared encoding does not match the actual bytes",
+        "count": 1,
+        "per_unit": 10,
+        "cap": 10,
+        "deducted": 10
+      },
+      {
+        "class": "duplicate_link",
+        "label": "Duplicate item links (extra occurrences)",
+        "count": 1,
+        "per_unit": 3,
+        "cap": 12,
+        "deducted": 3
+      },
+      {
+        "class": "missing_guid",
+        "label": "RSS item without a <guid>",
+        "count": 1,
+        "per_unit": 2,
+        "cap": 10,
+        "deducted": 2
+      },
+      {
+        "class": "guid_not_permalink",
+        "label": "GUID claims isPermaLink but is not a URL",
+        "count": 1,
+        "per_unit": 1,
+        "cap": 4,
+        "deducted": 1
+      },
+      {
+        "class": "date_invalid",
+        "label": "Item date is not a valid date",
+        "count": 1,
+        "per_unit": 3,
+        "cap": 12,
+        "deducted": 3
+      },
+      {
+        "class": "date_nonstandard",
+        "label": "Item date parses but breaks the format's date grammar",
+        "count": 1,
+        "per_unit": 2,
+        "cap": 8,
+        "deducted": 2
+      },
+      {
+        "class": "future_date",
+        "label": "Item dated in the future",
+        "count": 1,
+        "per_unit": 4,
+        "cap": 12,
+        "deducted": 4
+      },
+      {
+        "class": "missing_date",
+        "label": "RSS item without a <pubDate>",
+        "count": 1,
+        "per_unit": 2,
+        "cap": 8,
+        "deducted": 2
+      },
+      {
+        "class": "missing_self_link",
+        "label": "No self link (atom:link rel=\"self\" / feed_url)",
+        "count": 1,
+        "per_unit": 4,
+        "cap": 4,
+        "deducted": 4
+      },
+      {
+        "class": "stale_feed",
+        "label": "Feed is stale (newest item older than the stale threshold)",
+        "count": 1,
+        "per_unit": 6,
+        "cap": 6,
+        "deducted": 6
+      },
+      {
+        "class": "enclosure_incomplete",
+        "label": "Enclosure missing url/type/length attributes",
+        "count": 1,
+        "per_unit": 2,
+        "cap": 8,
+        "deducted": 2
+      },
+      {
+        "class": "html_unescaped_amp",
+        "label": "Bare & in content:encoded HTML (must be &amp;)",
+        "count": 1,
+        "per_unit": 2,
+        "cap": 6,
+        "deducted": 2
+      },
+      {
+        "class": "content_not_escaped",
+        "label": "content:encoded carries raw HTML elements instead of escaped/CDATA HTML",
+        "count": 1,
+        "per_unit": 3,
+        "cap": 9,
+        "deducted": 3
+      },
+      {
+        "class": "item_link_invalid",
+        "label": "Item link is not an absolute URL",
+        "count": 1,
+        "per_unit": 2,
+        "cap": 8,
+        "deducted": 2
+      },
+      {
+        "class": "empty_item_content",
+        "label": "Item has neither description nor full content",
+        "count": 1,
+        "per_unit": 2,
+        "cap": 8,
+        "deducted": 2
+      },
+      {
+        "class": "date_out_of_order",
+        "label": "Items not in newest-first order",
+        "count": 2,
+        "per_unit": 1,
+        "cap": 3,
+        "deducted": 2
+      }
+    ]
+  },
+  "summary": {
+    "score": 16,
+    "critical_findings": 5,
+    "warning_findings": 14,
+    "info_findings": 2,
+    "format": "rss",
+    "format_label": "RSS 2.0",
+    "well_formed": false,
+    "xml_error_count": 1,
+    "item_count": 11,
+    "unique_guids": 9,
+    "duplicate_guid_extra": 1,
+    "duplicate_link_extra": 1,
+    "missing_guid_count": 1,
+    "future_date_count": 1,
+    "invalid_date_count": 1,
+    "nonstandard_date_count": 1,
+    "missing_date_count": 1,
+    "newest_item_date": "2024-06-02T10:00:00.000Z",
+    "oldest_item_date": "2024-05-26T05:00:00.000Z",
+    "newest_item_age_days": 913,
+    "stale": true,
+    "items_with_content_encoded": 3,
+    "enclosure_count": 1,
+    "enclosures_checked": 0,
+    "enclosures_unreachable": 0,
+    "is_podcast": false,
+    "self_link_present": false,
+    "discoverability_checked": false,
+    "discoverable": null,
+    "discovered_feed_count": 0,
+    "encoding_declared": "iso-8859-1",
+    "encoding_problem_count": 1
+  },
+  "notes": [
+    "Discoverability not checked — pass a homepage URL (discover mode) or --homepage <url> to verify the feed is advertised"
+  ],
+  "exit_code": 1
+}

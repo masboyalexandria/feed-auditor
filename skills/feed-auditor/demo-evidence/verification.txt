@@ -1,0 +1,215 @@
+Feed Auditor — verification record
+
+Exact commands that produced the shipped evidence:
+  node scripts/audit.mjs examples/broken-feed.xml --now 2026-12-02 --json demo-evidence/fixture.json > examples/fixture-run.txt
+  node scripts/audit.mjs examples/clean-atom.xml --now 2026-12-02 --json demo-evidence/clean-atom.json > examples/clean-atom-run.txt
+  node scripts/audit.mjs examples/clean-jsonfeed.json --now 2026-12-02 --json demo-evidence/clean-jsonfeed.json > examples/clean-jsonfeed-run.txt
+  node scripts/audit.mjs https://masboyalexandria.hashnode.dev --discover --json demo-evidence/hashnode.json > examples/real-run-hashnode.txt
+  node scripts/audit.mjs https://www.theverge.com --discover --json demo-evidence/verge.json > examples/real-run-verge.txt
+  node scripts/audit.mjs https://feeds.bbci.co.uk/news/rss.xml --homepage https://www.bbc.com/news --json demo-evidence/bbc.json > examples/real-run-bbc.txt
+  node scripts/audit.mjs https://syntax.fm --discover --check-enclosures --json demo-evidence/syntax.json > examples/real-run-syntax.txt
+
+Result summary: fixture 16/100 (exit 1), clean Atom 100/100, clean JSON Feed 100/100,
+Hashnode 100/100, Verge 99/100, BBC 77/100 (exit 1), Syntax 85/100 (exit 1).
+
+Checks (fixture counts vs examples/EXPECTED.md, live-run numbers vs SKILL/README/SUBMIT,
+score arithmetic, SKILL scoring table vs audit.mjs SCORING, CLI exit codes, local discover
+paths, logo dimensions):
+PASS  fixture score (got 16, want 16)
+PASS  fixture exit (got 1, want 1)
+PASS  fixture items (got 11, want 11)
+PASS  fixture unique guids (got 9, want 9)
+PASS  fixture criticals (got 5, want 5)
+PASS  fixture warnings (got 14, want 14)
+PASS  fixture infos (got 2, want 2)
+PASS  fixture newest age days (got 913, want 913)
+PASS  fixture xml error line (got 56, want 56)
+PASS  fixture count malformed_xml (got 1, want 1)
+PASS  fixture count encoding_mismatch (got 1, want 1)
+PASS  fixture count missing_channel_element (got 1, want 1)
+PASS  fixture count missing_item_element (got 1, want 1)
+PASS  fixture count duplicate_guid (got 1, want 1)
+PASS  fixture count duplicate_link (got 1, want 1)
+PASS  fixture count missing_guid (got 1, want 1)
+PASS  fixture count guid_not_permalink (got 1, want 1)
+PASS  fixture count date_invalid (got 1, want 1)
+PASS  fixture count date_nonstandard (got 1, want 1)
+PASS  fixture count future_date (got 1, want 1)
+PASS  fixture count missing_date (got 1, want 1)
+PASS  fixture count missing_self_link (got 1, want 1)
+PASS  fixture count stale_feed (got 1, want 1)
+PASS  fixture count enclosure_incomplete (got 1, want 1)
+PASS  fixture count html_unescaped_amp (got 1, want 1)
+PASS  fixture count content_not_escaped (got 1, want 1)
+PASS  fixture count item_link_invalid (got 1, want 1)
+PASS  fixture count empty_item_content (got 1, want 1)
+PASS  fixture count date_out_of_order (got 2, want 2)
+PASS  fixture content items (got 3, want 3)
+PASS  fixture enclosures (got 1, want 1)
+PASS  EXPECTED.md states 16/100
+PASS  EXPECTED.md states 913
+PASS  clean-atom score (got 100, want 100)
+PASS  clean-atom exit (got 0, want 0)
+PASS  clean-atom items (got 2, want 2)
+PASS  clean-jsonfeed score (got 100, want 100)
+PASS  clean-jsonfeed exit (got 0, want 0)
+PASS  clean-jsonfeed items (got 2, want 2)
+PASS  clean-atom format (got "Atom 1.0", want "Atom 1.0")
+PASS  clean-jsonfeed format (got "JSON Feed 1.1", want "JSON Feed 1.1")
+PASS  hashnode score (got 100, want 100)
+PASS  hashnode exit (got 0, want 0)
+PASS  hashnode items (got 3, want 3)
+PASS  hashnode content (got 3, want 3)
+PASS  hashnode discovered (got 1, want 1)
+PASS  hashnode feed url (got "https://masboyalexandria.hashnode.dev/rss.xml", want "https://masboyalexandria.hashnode.dev/rss.xml")
+PASS  hashnode self link (got true, want true)
+PASS  hashnode fetch_ms (got 705, want 705)
+PASS  hashnode bytes (got 11984, want 11984)
+PASS  verge score (got 99, want 99)
+PASS  verge items (got 10, want 10)
+PASS  verge format (got "Atom 1.0", want "Atom 1.0")
+PASS  verge out_of_order (got 1, want 1)
+PASS  verge fetch_ms (got 421, want 421)
+PASS  bbc score (got 77, want 77)
+PASS  bbc exit (got 1, want 1)
+PASS  bbc items (got 23, want 23)
+PASS  bbc not discoverable (got 1, want 1)
+PASS  bbc duplicate link (got 1, want 1)
+PASS  bbc content items (got 0, want 0)
+PASS  bbc out_of_order (got 8, want 8)
+PASS  bbc discovered (got 0, want 0)
+PASS  syntax score (got 85, want 85)
+PASS  syntax items (got 1059, want 1059)
+PASS  syntax enclosures (got 1059, want 1059)
+PASS  syntax enclosures checked (got 50, want 50)
+PASS  syntax enclosures unreachable (got 0, want 0)
+PASS  syntax missing item element (got 1, want 1)
+PASS  syntax duplicate link extras (got 152, want 152)
+PASS  syntax bytes (got 10045579, want 10045579)
+PASS  syntax fetch_ms (got 3149, want 3149)
+PASS  syntax podcast (got true, want true)
+PASS  fixture deductions sum (got 84, want 84)
+PASS  fixture score = 100 - deductions (got 16, want 16)
+PASS  fixture per-class deduction arithmetic (min(cap, count*per))
+PASS  clean-atom deductions sum (got 0, want 0)
+PASS  clean-atom score = 100 - deductions (got 100, want 100)
+PASS  clean-atom per-class deduction arithmetic (min(cap, count*per))
+PASS  clean-jsonfeed deductions sum (got 0, want 0)
+PASS  clean-jsonfeed score = 100 - deductions (got 100, want 100)
+PASS  clean-jsonfeed per-class deduction arithmetic (min(cap, count*per))
+PASS  hashnode deductions sum (got 0, want 0)
+PASS  hashnode score = 100 - deductions (got 100, want 100)
+PASS  hashnode per-class deduction arithmetic (min(cap, count*per))
+PASS  verge deductions sum (got 1, want 1)
+PASS  verge score = 100 - deductions (got 99, want 99)
+PASS  verge per-class deduction arithmetic (min(cap, count*per))
+PASS  bbc deductions sum (got 23, want 23)
+PASS  bbc score = 100 - deductions (got 77, want 77)
+PASS  bbc per-class deduction arithmetic (min(cap, count*per))
+PASS  syntax deductions sum (got 15, want 15)
+PASS  syntax score = 100 - deductions (got 85, want 85)
+PASS  syntax per-class deduction arithmetic (min(cap, count*per))
+PASS  examples/fixture-run.txt SCORE matches JSON (16)
+PASS  examples/fixture-run.txt item count matches JSON (11)
+PASS  examples/clean-atom-run.txt SCORE matches JSON (100)
+PASS  examples/clean-atom-run.txt item count matches JSON (2)
+PASS  examples/clean-jsonfeed-run.txt SCORE matches JSON (100)
+PASS  examples/clean-jsonfeed-run.txt item count matches JSON (2)
+PASS  examples/real-run-hashnode.txt SCORE matches JSON (100)
+PASS  examples/real-run-hashnode.txt item count matches JSON (3)
+PASS  examples/real-run-verge.txt SCORE matches JSON (99)
+PASS  examples/real-run-verge.txt item count matches JSON (10)
+PASS  examples/real-run-bbc.txt SCORE matches JSON (77)
+PASS  examples/real-run-bbc.txt item count matches JSON (23)
+PASS  examples/real-run-syntax.txt SCORE matches JSON (85)
+PASS  examples/real-run-syntax.txt item count matches JSON (1059)
+PASS  SKILL contains 16/100
+PASS  SKILL contains 99/100
+PASS  SKILL contains 77/100
+PASS  SKILL contains 85/100
+PASS  SKILL contains 913
+PASS  SKILL contains 1,059
+PASS  README contains 16/100
+PASS  README contains 99/100
+PASS  README contains 77/100
+PASS  README contains 85/100
+PASS  README contains 913
+PASS  README contains 1,059
+PASS  SUBMIT contains 16/100
+PASS  SUBMIT contains 99/100
+PASS  SUBMIT contains 77/100
+PASS  SUBMIT contains 85/100
+PASS  SUBMIT contains 913
+PASS  SUBMIT contains 1,059
+PASS  SKILL contains 705 ms
+PASS  SKILL contains 10,045,579
+PASS  SKILL contains 3,149 ms
+PASS  SKILL contains line 56
+PASS  SUBMIT contains 235-char note
+PASS  title length (got 50, want 50)
+PASS  title ≤60
+PASS  SUBMIT contains title
+short description length: 235
+PASS  short description ≤300
+PASS  short description length exact (got 235, want 235)
+PASS  SUBMIT contains short description verbatim
+PASS  scoring classes parsed from audit.mjs (got 32, want 32)
+PASS  SKILL scoring table rows (got 32, want 32)
+PASS  SKILL table has row for feed_fetch_error (critical per=20 cap=20)
+PASS  SKILL table has row for feed_not_discoverable (critical per=15 cap=15)
+PASS  SKILL table has row for malformed_xml (critical per=20 cap=20)
+PASS  SKILL table has row for malformed_json (critical per=20 cap=20)
+PASS  SKILL table has row for unknown_format (critical per=15 cap=15)
+PASS  SKILL table has row for empty_feed (critical per=15 cap=15)
+PASS  SKILL table has row for missing_channel_element (critical per=6 cap=18)
+PASS  SKILL table has row for missing_item_element (critical per=3 cap=15)
+PASS  SKILL table has row for duplicate_guid (critical per=5 cap=20)
+PASS  SKILL table has row for encoding_mismatch (critical per=10 cap=10)
+PASS  SKILL table has row for duplicate_link (warning per=3 cap=12)
+PASS  SKILL table has row for missing_guid (warning per=2 cap=10)
+PASS  SKILL table has row for guid_not_permalink (warning per=1 cap=4)
+PASS  SKILL table has row for date_invalid (warning per=3 cap=12)
+PASS  SKILL table has row for date_nonstandard (warning per=2 cap=8)
+PASS  SKILL table has row for future_date (warning per=4 cap=12)
+PASS  SKILL table has row for missing_date (warning per=2 cap=8)
+PASS  SKILL table has row for missing_self_link (warning per=4 cap=4)
+PASS  SKILL table has row for self_link_mismatch (warning per=2 cap=2)
+PASS  SKILL table has row for discover_link_mismatch (warning per=4 cap=4)
+PASS  SKILL table has row for stale_feed (warning per=6 cap=6)
+PASS  SKILL table has row for enclosure_incomplete (warning per=2 cap=8)
+PASS  SKILL table has row for enclosure_unreachable (warning per=3 cap=9)
+PASS  SKILL table has row for wrong_content_type (warning per=3 cap=3)
+PASS  SKILL table has row for charset_conflict (warning per=2 cap=2)
+PASS  SKILL table has row for html_unescaped_amp (warning per=2 cap=6)
+PASS  SKILL table has row for content_not_escaped (warning per=3 cap=9)
+PASS  SKILL table has row for invalid_channel_link (warning per=3 cap=3)
+PASS  SKILL table has row for item_link_invalid (warning per=2 cap=8)
+PASS  SKILL table has row for empty_item_content (warning per=2 cap=8)
+PASS  SKILL table has row for no_full_content (info per=2 cap=2)
+PASS  SKILL table has row for date_out_of_order (info per=1 cap=3)
+PASS  usage error exit (no target) (got 2, want 2)
+PASS  usage error exit (unknown flag) (got 2, want 2)
+PASS  usage error exit (missing file) (got 2, want 2)
+PASS  help exit (got 0, want 0)
+PASS  local HTML without feed link exit (got 1, want 1)
+PASS  local HTML feed_not_discoverable count (got 1, want 1)
+PASS  local HTML discover exit (got 1, want 1)
+PASS  local HTML discover score matches fixture (got 16, want 16)
+PASS  local HTML discover matched (got true, want true)
+PASS  --json to stdout exit (got 0, want 0)
+PASS  --json to stdout score (got 100, want 100)
+PASS  logo is PNG
+PASS  logo width (got 512, want 512)
+PASS  logo height (got 512, want 512)
+audit.mjs sha256: c99ab2378c9ddbc57dd6abd1df398edc4d36464282ce91abbdf81f339a6ccb96
+
+ALL CHECKS PASSED
+
+Smoke test (clean unzip of feed-auditor.zip into an empty temp directory):
+  unzip feed-auditor.zip -> SKILL.md, README.md, scripts/, examples/, demo-evidence/, logo.png at zip root
+  node scripts/audit.mjs examples/broken-feed.xml --now 2026-12-02 --json smoke.json
+PASS  smoke fixture exit (got 1, want 1)
+PASS  smoke fixture stdout identical to shipped examples/fixture-run.txt (diff: no differences)
+PASS  smoke fixture JSON summary/counts_by_class/score/exit_code match demo-evidence/fixture.json
+PASS  smoke clean-jsonfeed score (got 100, want 100)
+PASS  smoke audit.mjs sha256 matches the sha256 recorded above

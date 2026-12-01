@@ -1,0 +1,54 @@
+FEED AUDIT — https://feeds.bbci.co.uk/news/rss.xml
+Mode: live (homepage-check) | Reference date: 2026-12-01 | Auditor v1.0.0
+
+SCORE: 77/100
+Findings: 1 critical, 1 warning, 9 info
+
+FEED
+  Fetched: HTTP 200 in 1293 ms, 18013 bytes, Content-Type text/xml; charset=utf-8
+  Format: RSS 2.0 | XML well-formed: yes
+  Title: BBC News
+  Link: https://www.bbc.co.uk/news | Self link: https://feeds.bbci.co.uk/news/rss.xml
+  Encoding: declared utf-8, HTTP charset utf-8 — bytes match
+
+ITEMS
+  Items: 23 | Unique GUIDs: 23 | Duplicate GUID extras: 0 | Duplicate link extras: 1
+  Missing GUID: 0 | With full content: 0/23
+  Dates — future: 0, invalid: 0, nonstandard: 0, missing: 0
+  Newest item: 2026-12-01 (0 days old — fresh) | Oldest: 2025-04-30
+  Enclosures: 0 (HEAD checks off — pass --check-enclosures)
+
+DISCOVERABILITY
+  Homepage: https://www.bbc.com/news (HTTP 200)
+  Feeds advertised: 0
+  Audited feed advertised: NO
+
+FINDINGS
+  [CRITICAL] Homepage advertises no feed (no <link rel="alternate">) — count 1
+      https://www.bbc.com/news — Homepage <head> contains no <link rel="alternate"> feed link — the feed exists but nothing points subscribers to it
+      Fix: Add <link rel="alternate" type="application/rss+xml" title="..." href="<feed URL>"> to your homepage <head>. Without it, browsers and readers cannot auto-discover the feed.
+  [WARNING] Duplicate item links (extra occurrences) — count 1
+      https://www.bbc.co.uk/sport/football/articles/c539gp1vjgk0o?at_medium=RSS&at_campaign=rss — Item link "https://www.bbc.co.uk/sport/football/articles/c539gp1vjgk0o?at_medium=RSS&at_campaign=rss" appears 2 times (extra occurrence 1 of 1)
+      Fix: Two items share one link. If these are distinct posts, give each its own URL; if one is an update, merge them.
+  [INFO] Items not in newest-first order — count 8
+      https://www.bbc.co.uk/news/articles/cqqnkze7xzwo?at_medium=RSS&at_campaign=rss — Item dated Tue, 01 Dec 2026 18:32:36 GMT appears after an older item — feed is not newest-first
+      https://www.bbc.co.uk/news/videos/cx62pljm88y2o?at_medium=RSS&at_campaign=rss — Item dated Tue, 01 Dec 2026 19:05:05 GMT appears after an older item — feed is not newest-first
+      https://www.bbc.co.uk/sport/football/articles/c539gp1vjgk0o?at_medium=RSS&at_campaign=rss — Item dated Tue, 01 Dec 2026 19:34:05 GMT appears after an older item — feed is not newest-first
+      https://www.bbc.co.uk/news/articles/cqe85ngn8g7mo?at_medium=RSS&at_campaign=rss — Item dated Tue, 01 Dec 2026 22:36:32 GMT appears after an older item — feed is not newest-first
+      https://www.bbc.co.uk/news/articles/c6930d1k8735o?at_medium=RSS&at_campaign=rss — Item dated Tue, 01 Dec 2026 22:35:27 GMT appears after an older item — feed is not newest-first
+      https://www.bbc.co.uk/news/videos/cq1j690kr7reo?at_medium=RSS&at_campaign=rss — Item dated Tue, 01 Dec 2026 19:44:55 GMT appears after an older item — feed is not newest-first
+      https://www.bbc.co.uk/sport/football/articles/c539gp1vjgk0o?at_medium=RSS&at_campaign=rss — Item dated Tue, 01 Dec 2026 19:34:05 GMT appears after an older item — feed is not newest-first
+      https://www.bbc.co.uk/sport/football/articles/ckyvdgp70qllo?at_medium=RSS&at_campaign=rss — Item dated Tue, 01 Dec 2026 21:38:17 GMT appears after an older item — feed is not newest-first
+      Fix: Emit items newest-first. Most readers re-sort, but some display feed order as-is.
+  [INFO] No item carries full content (excerpt-only feed) — count 1
+      feed — None of the 23 items carries full content (content:encoded) — excerpt-only feed
+      Fix: Excerpt-only is a legitimate choice, but full content (content:encoded) keeps readers inside reader apps instead of forcing a click-through. Informational only.
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -15  Homepage advertises no feed (no <link rel="alternate">) (1 × 15, cap 15)
+  -3  Duplicate item links (extra occurrences) (1 × 3, cap 12)
+  -2  No item carries full content (excerpt-only feed) (1 × 2, cap 2)
+  -3  Items not in newest-first order (8 × 1, cap 3)
+  Total deducted: 23 → Score 77/100
+
+VERDICT: Critical findings present (exit 1). Fix the critical items first — they silently hide or drop posts in readers.

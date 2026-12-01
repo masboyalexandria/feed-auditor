@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Example Test Blog</title>
+<link>https://example.test/</link>
+<language>en</language>
+<item>
+<title>Alpha post</title>
+<link>https://example.test/posts/alpha</link>
+<guid>https://example.test/posts/alpha</guid>
+<pubDate>Sun, 02 Jun 2024 10:00:00 GMT</pubDate>
+<description>The newest valid item in this fixture.</description>
+<content:encoded><![CDATA[<p>Clean full content with a proper &amp; entity.</p>]]></content:encoded>
+</item>
+<item>
+<title>Alpha again</title>
+<link>https://example.test/posts/alpha-again</link>
+<guid>https://example.test/posts/alpha</guid>
+<pubDate>Sat, 01 Jun 2024 09:00:00 GMT</pubDate>
+<description>This item reuses the first item GUID.</description>
+</item>
+<item>
+<title>Café notes</title>
+<link>https://example.test/posts/alpha</link>
+<guid>post-003</guid>
+<pubDate>Fri, 31 May 2024 08:00:00 GMT</pubDate>
+<description>Duplicate link, non-URL GUID, and UTF-8 bytes under an ISO-8859-1 declaration.</description>
+</item>
+<item>
+<title>Nonstandard date post</title>
+<link>https://example.test/posts/nonstandard-date</link>
+<guid>https://example.test/posts/nonstandard-date</guid>
+<pubDate>05/30/2024</pubDate>
+<description>The pubDate is a US-style date, not RFC-822.</description>
+</item>
+<item>
+<title>Invalid date post</title>
+<link>https://example.test/posts/invalid-date</link>
+<guid>https://example.test/posts/invalid-date</guid>
+<pubDate>Wed, 99 May 2024 25:61:00 GMT</pubDate>
+<description>The pubDate has impossible components.</description>
+</item>
+<item>
+<title>Guideless post</title>
+<link>https://example.test/posts/guideless</link>
+<pubDate>Sat, 01 Jun 2024 12:00:00 GMT</pubDate>
+<description>No GUID, and dated newer than the previous item.</description>
+</item>
+<item>
+<title>Linkless post</title>
+<guid>https://example.test/posts/linkless</guid>
+<pubDate>Tue, 28 May 2024 07:00:00 GMT</pubDate>
+<description>This item has no link element.</description>
+</item>
+<item>
+<title>Fish & Chips</title>
+<link>https://example.test/posts/fish-chips</link>
+<guid>https://example.test/posts/fish-chips</guid>
+<pubDate>Mon, 27 May 2024 06:00:00 GMT</pubDate>
+<description>Bare ampersands in the title and in the HTML content.</description>
+<content:encoded><![CDATA[<p>Tom & Jerry cartoons, unescaped.</p>]]></content:encoded>
+</item>
+<item>
+<title>Raw HTML post</title>
+<link>https://example.test/posts/raw-html</link>
+<guid>https://example.test/posts/raw-html</guid>
+<pubDate>Sun, 26 May 2024 05:00:00 GMT</pubDate>
+<description>Raw HTML elements inside content:encoded, plus an incomplete enclosure.</description>
+<content:encoded><p>Raw <strong>HTML</strong> elements, not escaped.</p></content:encoded>
+<enclosure url="https://example.test/media/ep9.mp3"/>
+</item>
+<item>
+<title>Future post</title>
+<link>/posts/future</link>
+<guid>https://example.test/posts/future</guid>
+<pubDate>Thu, 01 Jan 2099 00:00:00 GMT</pubDate>
+</item>
+<item>
+<title>Dateless post</title>
+<link>https://example.test/posts/dateless</link>
+<guid>https://example.test/posts/dateless</guid>
+<description>This item has no pubDate at all.</description>
+</item>
+</channel>
+</rss>

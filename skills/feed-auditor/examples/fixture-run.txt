@@ -1,0 +1,114 @@
+FEED AUDIT — examples/broken-feed.xml
+Mode: local | Reference date: 2026-12-02 | Auditor v1.0.0
+
+SCORE: 16/100
+Findings: 5 critical, 14 warning, 2 info
+
+FEED
+  Fetched: local file, 3271 bytes
+  Format: RSS 2.0 | XML well-formed: NO (1 error(s))
+      XML error (line 56): Unescaped ampersand (& must be written as &amp;)
+  Title: Example Test Blog
+  Link: https://example.test/ | Self link: (missing)
+  Encoding: declared iso-8859-1 — 1 problem(s)
+
+ITEMS
+  Items: 11 | Unique GUIDs: 9 | Duplicate GUID extras: 1 | Duplicate link extras: 1
+  Missing GUID: 1 | With full content: 3/11
+  Dates — future: 1, invalid: 1, nonstandard: 1, missing: 1
+  Newest item: 2024-06-02 (913 days old — STALE) | Oldest: 2024-05-26
+  Enclosures: 1 (HEAD checks off — pass --check-enclosures)
+
+DISCOVERABILITY
+  Not checked — pass a homepage URL or --homepage <url>
+
+FINDINGS
+  [CRITICAL] Declared encoding does not match the actual bytes — count 1
+      examples/broken-feed.xml — Declared iso-8859-1 but the bytes are valid UTF-8 with multibyte sequences (mislabeled UTF-8)
+      Fix: Make the encoding declaration tell the truth: serve UTF-8 bytes with encoding="UTF-8" (and a matching HTTP charset). Mislabeled bytes render as mojibake in readers.
+  [CRITICAL] Feed XML is not well-formed — count 1
+      examples/broken-feed.xml — XML is not well-formed: Unescaped ampersand (& must be written as &amp;) (line 56)
+      Fix: Fix the XML so it parses (match every opening tag, escape & as &amp;). Strict feed parsers discard malformed feeds wholesale — this is the #1 silent feed killer.
+  [CRITICAL] Required feed-level element missing — count 1
+      channel — RSS channel has no <description>
+      Fix: Add the missing feed-level element(s). RSS 2.0 requires channel title/link/description; Atom requires feed id/title/updated; JSON Feed requires version/title.
+  [CRITICAL] Required item element missing — count 1
+      item 7 — RSS item has no <link>
+      Fix: Add the missing element(s) to the item. RSS items need title and link; Atom entries need id/title/updated (plus an alternate link readers can open); JSON Feed items need id and content_html or content_text.
+  [CRITICAL] Duplicate GUID/id (extra occurrences) — count 1
+      https://example.test/posts/alpha — GUID/id "https://example.test/posts/alpha" is used by 2 items (extra occurrence 1 of 1) — readers will hide all but one
+      Fix: Give every item a unique, stable GUID. Readers treat a repeated GUID as "already seen" and silently hide the newer post.
+  [WARNING] Duplicate item links (extra occurrences) — count 1
+      https://example.test/posts/alpha — Item link "https://example.test/posts/alpha" appears 2 times (extra occurrence 1 of 1)
+      Fix: Two items share one link. If these are distinct posts, give each its own URL; if one is an update, merge them.
+  [WARNING] GUID claims isPermaLink but is not a URL — count 1
+      post-003 — GUID "post-003" is not a URL but isPermaLink is not "false"
+      Fix: Either make the GUID the item's permalink URL or set isPermaLink="false". A non-URL GUID with isPermaLink left true misleads readers that link to it.
+  [WARNING] Item date parses but breaks the format's date grammar — count 1
+      https://example.test/posts/nonstandard-date — pubDate "05/30/2024" — Parses leniently but matches neither RFC-822 nor ISO-8601 grammar
+      Fix: The date parses leniently but breaks the spec grammar, so strict parsers may reject it. Rewrite it in the format's canonical grammar.
+  [WARNING] Item date is not a valid date — count 1
+      https://example.test/posts/invalid-date — pubDate "Wed, 99 May 2024 25:61:00 GMT" is not a valid date
+      Fix: Use a real date in the format's grammar (RSS: RFC-822 like "Mon, 02 Dec 2026 06:45:00 GMT"; Atom/JSON Feed: ISO-8601/RFC-3339). Unparseable dates make readers sort the item by fetch time or drop it.
+  [WARNING] RSS item without a <guid> — count 1
+      https://example.test/posts/guideless — RSS item has no <guid>
+      Fix: Add a stable <guid> to every item (the permalink URL, or isPermaLink="false" with a unique ID). Without one, readers fall back to the link and dedupe unpredictably.
+  [WARNING] Bare & in content:encoded HTML (must be &amp;) — count 1
+      https://example.test/posts/fish-chips — content:encoded HTML contains a bare & near "<p>Tom & Jerry cartoons, un"
+      Fix: Escape bare & as &amp; inside content:encoded HTML. Browsers tolerate it; strict HTML parsers in readers may not.
+  [WARNING] content:encoded carries raw HTML elements instead of escaped/CDATA HTML — count 1
+      https://example.test/posts/raw-html — content:encoded contains raw HTML elements (not CDATA-wrapped or entity-escaped)
+      Fix: Wrap content:encoded HTML in CDATA or entity-escape it. Raw HTML elements inside content:encoded break extractors that expect text.
+  [WARNING] Item link is not an absolute URL — count 1
+      /posts/future — Item link "/posts/future" is not an absolute URL
+      Fix: Make every item link an absolute URL. Relative links break in readers that do not resolve them against the feed URL.
+  [WARNING] Item has neither description nor full content — count 1
+      /posts/future — Item has neither a description/summary nor full content
+      Fix: Give the item a description or full content — an item with only a title renders as an empty shell in readers.
+  [WARNING] Item dated in the future — count 1
+      /posts/future — pubDate Thu, 01 Jan 2099 00:00:00 GMT is after the reference instant 2026-12-02 (+1h skew tolerance)
+      Fix: Publish dates must not be in the future (beyond clock skew). Future-dated items are hidden or pinned wrongly by many readers until the date passes.
+  [WARNING] RSS item without a <pubDate> — count 1
+      https://example.test/posts/dateless — RSS item has no <pubDate> (and no dc:date)
+      Fix: Add <pubDate> to every RSS item. Dateless items sort by fetch time and can resurface as "new" on every reader sync.
+  [WARNING] No self link (atom:link rel="self" / feed_url) — count 1
+      feed — Feed has no self link (atom:link rel="self")
+      Fix: Add <atom:link href="<this feed's URL>" rel="self" type="application/rss+xml"/> to the channel (Atom: <link rel="self">; JSON Feed: feed_url). Aggregators and feed proxies use it to canonicalize the feed.
+  [WARNING] Feed is stale (newest item older than the stale threshold) — count 1
+      feed — Newest item is dated 2024-06-02 — 913 days before the reference date 2026-12-02 (stale threshold 90 days)
+      Fix: The newest item is older than the stale threshold. If the feed is intentionally dormant, this is informational; if you published recently, your generator is not updating the feed.
+  [WARNING] Enclosure missing url/type/length attributes — count 1
+      https://example.test/media/ep9.mp3 — Enclosure is missing type, length attribute(s)
+      Fix: Give every enclosure url, type (MIME), and length (bytes). Podcast directories reject incomplete enclosures.
+  [INFO] Items not in newest-first order — count 2
+      https://example.test/posts/guideless — Item dated Sat, 01 Jun 2024 12:00:00 GMT appears after an older item — feed is not newest-first
+      /posts/future — Item dated Thu, 01 Jan 2099 00:00:00 GMT appears after an older item — feed is not newest-first
+      Fix: Emit items newest-first. Most readers re-sort, but some display feed order as-is.
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -20  Feed XML is not well-formed (1 × 20, cap 20)
+  -6  Required feed-level element missing (1 × 6, cap 18)
+  -3  Required item element missing (1 × 3, cap 15)
+  -5  Duplicate GUID/id (extra occurrences) (1 × 5, cap 20)
+  -10  Declared encoding does not match the actual bytes (1 × 10, cap 10)
+  -3  Duplicate item links (extra occurrences) (1 × 3, cap 12)
+  -2  RSS item without a <guid> (1 × 2, cap 10)
+  -1  GUID claims isPermaLink but is not a URL (1 × 1, cap 4)
+  -3  Item date is not a valid date (1 × 3, cap 12)
+  -2  Item date parses but breaks the format's date grammar (1 × 2, cap 8)
+  -4  Item dated in the future (1 × 4, cap 12)
+  -2  RSS item without a <pubDate> (1 × 2, cap 8)
+  -4  No self link (atom:link rel="self" / feed_url) (1 × 4, cap 4)
+  -6  Feed is stale (newest item older than the stale threshold) (1 × 6, cap 6)
+  -2  Enclosure missing url/type/length attributes (1 × 2, cap 8)
+  -2  Bare & in content:encoded HTML (must be &amp;) (1 × 2, cap 6)
+  -3  content:encoded carries raw HTML elements instead of escaped/CDATA HTML (1 × 3, cap 9)
+  -2  Item link is not an absolute URL (1 × 2, cap 8)
+  -2  Item has neither description nor full content (1 × 2, cap 8)
+  -2  Items not in newest-first order (2 × 1, cap 3)
+  Total deducted: 84 → Score 16/100
+
+NOTES
+  - Discoverability not checked — pass a homepage URL (discover mode) or --homepage <url> to verify the feed is advertised
+
+VERDICT: Critical findings present (exit 1). Fix the critical items first — they silently hide or drop posts in readers.
