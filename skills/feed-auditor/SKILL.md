@@ -1,6 +1,6 @@
 ---
 name: feed-auditor
-description: Audit an RSS 2.0, Atom 1.0, or JSON Feed 1.1 feed from the publisher's side — fetch it live (or discover it from a homepage) and catch the silent failures that make readers drop posts: duplicate GUIDs, invalid or future dates, missing self-links, encoding lies, stale items, dead enclosures, and feeds no homepage advertises, scored /100 with JSON evidence. Use when someone asks why subscribers stopped seeing new posts, wants an RSS/Atom feed check, or is debugging a podcast or blog feed.
+description: "Audit an RSS 2.0, Atom 1.0, or JSON Feed 1.1 feed from the publisher's side — fetch it live (or discover it from a homepage) and catch the silent failures that make readers drop posts: duplicate GUIDs, invalid or future dates, missing self-links, encoding lies, stale items, dead enclosures, and feeds no homepage advertises, scored /100 with JSON evidence. Use when someone asks why subscribers stopped seeing new posts, wants an RSS/Atom feed check, or is debugging a podcast or blog feed."
 ---
 
 # Feed Auditor
